@@ -14,3 +14,7 @@
         - MEMBER.status(NUMBER)
         - SONG.title_check(NUMBER)
     - 유즈케이스 다이어그램 작성
+
+### 2023.09.18(월)_프로젝트 4일차
+    - DB 생성 및 샘플 데이터(ALBUM, SONG) 추가
+    - VARCHAR2 바이트 크기 수정
