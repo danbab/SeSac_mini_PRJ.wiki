@@ -21,3 +21,9 @@
     - MemberDTO, AlbumDTO, SongDTO, UserCommentDTO, MemberDAO 생성 및 커밋
     - MemberDAO: 로그인, 회원가입 기능 구현
     - 메인페이지 로고, 로그인, 회원가입 화면 구현
+
+### 2023.09.19(화)_프로젝트 5일차
+   - [feat] 회원가입 기능 추가
+   -[fix] ojdbc6 강제 연결
+   -[fix] 회원가입 팝업창 기능->회원가입 페이지
+    
