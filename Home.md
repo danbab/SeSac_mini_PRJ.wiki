@@ -35,3 +35,7 @@
 ### 2023.09.21(목)_프로젝트 7일차
     - 로고이미지 수정: aside안에 넣어서 항상 같이 움직이도록
     - DB 업데이트: Album 테이블에 album_cover 업데이트
+    - 회원정보 수정기능 완성
+      modinfoAction에 <% request.setCharacterEncoding("UTF-8"); %> 꼭 추가 : 회원정보 보호를 위해 POST로 넘길 때 적절한 인코딩 방식 지정
+    - view에서 albumView로 연결
+    - 
