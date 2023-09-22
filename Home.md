@@ -44,9 +44,10 @@
           
 ![image](https://github.com/danbab/SeSac_mini_PRJ/assets/75743050/c7471b9c-0894-406f-970b-50d7076a9e4e)
 ![image](https://github.com/danbab/SeSac_mini_PRJ/assets/75743050/520df80c-bc5f-4582-842e-9affbc2dc01c)
+<수정전>
 ![image](https://github.com/danbab/SeSac_mini_PRJ/assets/75743050/ef815ee7-20ed-41bf-8f17-d7d96a216eb2)
 ![image](https://github.com/danbab/SeSac_mini_PRJ/assets/75743050/8328c96b-ce26-4c39-940f-8a008ba9d5ea)
-
+<수정후>
 로고와 사이드 크기를 맞추기 위해 위와 같이 코딩했었으나 
 로고이미지를 바꾸게 될 경우 유연하게 대처할 수가 없었음
 대신 클래스를 지정하고 이미지가 바뀔때마다 css에서 이미지 해상도에 맞게 바꿔주면 편하게 수정이 되도록 개선
