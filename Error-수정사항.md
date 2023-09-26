@@ -48,3 +48,92 @@ function logout(){
     }
 </script>
 위와 같은 코드는 session이 무효화 되지 않음
+
+
+### ajax의 작동
+- 
+    
+    ```java
+    //view.jsp
+    <button type="button" class="btn btn-primary" 
+    onclick="albumview('albumView.jsp?albumId=<%=a.getAlbumId()%>')">앨범 정보</button>
+    
+    function albumview(i) {
+    		console.log('함수가 albumId와 함께 호출되었습니다:', i);
+    	    // AJAX 요청 생성
+    	    const xhr = new XMLHttpRequest();
+    	 //   const target = 'albumView.jsp?albumId=' + i;
+    	    const target = i;
+    	    console.log(target);
+    	    
+    	    // 요청을 보낼 페이지 URL 설정
+    	    xhr.open('GET', target, true);
+    
+    	    // 요청이 완료되면 실행될 함수 정의
+    	    xhr.onload = function () {
+    	        if (xhr.status === 200) {
+    	            // 응답으로 받은 HTML을 section 요소에 삽입
+    	            document.querySelector('section').innerHTML = xhr.responseText;
+    	            // 이전 페이지로 돌아가기 기능 활성화
+    	            /* window.history.pushState({ page: "album", albumId: i }, null, target); */
+    	        } else {
+    	            alert('페이지 로드 중 오류가 발생했습니다.');
+    	        }
+    	    };
+    	    
+    	    // 요청 보내기
+    	    xhr.send();
+    	}
+    ```
+    
+    section에 들어있는 view에서 앨범정보 버튼을 누르면
+    
+    ajax를 통해 section에는 새로운 페이지인 “albumView.jsp?albumId=#”가 보여지게됨
+    
+    그저 보여지는 것일뿐 active한 화면이 아니다. 
+    
+    ```java
+    //albumView.jsp
+    <button type="button" class="btn btn-primary" 
+    						 onclick="~~albummod~~('albumMod.jsp?albumId=<%=album.getAlbumId()%>')">정보수정</button>
+                          albumview
+    
+    function albummod(i) {
+    		console.log('함수가 albumId와 함께 호출되었습니다:', i);
+    	    // AJAX 요청 생성
+    	    const xhr = new XMLHttpRequest();
+    	    const target = 'albumMod.jsp?albumId=' + i;
+    	    console.log(target);
+    	    
+    	    // 요청을 보낼 페이지 URL 설정
+    	    xhr.open('GET', target, true);
+    
+    	    // 요청이 완료되면 실행될 함수 정의
+    	    xhr.onload = function () {
+    	        if (xhr.status === 200) {
+    	            // 응답으로 받은 HTML을 section 요소에 삽입
+    	            document.querySelector('section').innerHTML = xhr.responseText;
+    	            // 이전 페이지로 돌아가기 기능 활성화
+    	            /* window.history.pushState({ page: "album", albumId: i }, null, target); */
+    	        } else {
+    	            alert('페이지 로드 중 오류가 발생했습니다.');
+    	        }
+    	    };
+    	    
+    	    // 요청 보내기
+    	    xhr.send();
+    	}
+    ```
+    
+    아무리 albumView에서 albummod라는 함수를 호출하고 싶어도
+    
+    section에서 보여지는 albumView의 화면은 ajax가 요청한 결과물이 화면으로 보여지는 것일뿐 active한 페이지가 load된 것이 아니므로 albummod라는 함수를 찾을 수조차 없음
+    
+    section이 담고 있는 페이지는 (section이 인지하는 코드영역은) view.jsp이다.
+    
+    → albumView의 정보수정 버튼이 view에만 정의되어있는 albumview라는 함수를 호출할 수 있다 → 왜? section이 인지하는 코드는 view.jsp이니까.. 
+    
+    > ajax 사용의 편의를 위해 common.js 에 함수들을 정의해놓고
+    jsp에서 common.js를 로드하면 함수를 자유롭게 사용할 수 있다.
+    ~~(albumView.jsp에서 view.jsp의 함수를 사용했듯이)~~
+    >
